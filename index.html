@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kraftwandler-Werkstatt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: klar und ermutigend, eine Lernwerkstatt für Klasse 7
+   IDEA: ein Experimentierkasten mit Schubladen – je Kraftwandler eine
+   PICTURE: in jeder Schublade ein bewegliches Modell mit Kraftpfeilen (Vektorpfeil über F)
+   COLOUR and TYPE: weißer Grund; Kraft immer rot, Weg immer blau; Atkinson Hyperlegible
+   LAYOUT: Kopf mit Legende und Gruppenwahl, darunter die Schubladen; Modell links, Regler rechts */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141a);--card:light-dark(#f4f6f9,#181e27);--ink:light-dark(#17202b,#e9eef4);--mute:light-dark(#566170,#9ba7b6);--line:light-dark(#d5dbe3,#2b3441);--kraft:light-dark(#cf331c,#ff6b55);--weg:light-dark(#1d5bd0,#73a6ff);--flag:light-dark(#f6c945,#c99b1f);--metal:light-dark(#7d8a9b,#8794a6);--wood:light-dark(#c48a4c,#a7743f);--box:light-dark(#4b5563,#9aa5b4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.k{color:var(--kraft);font-weight:700}.w{color:var(--weg);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header h1{font-size:clamp(34px,5vw,52px);font-weight:700;letter-spacing:-.01em}
+header p{max-width:68ch;margin:.7em 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 0;padding:14px 18px;border:2px solid var(--line);border-radius:14px}
+.legend span{display:flex;align-items:center;gap:8px}
+.sw{width:30px;height:6px;border-radius:3px;display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--card);border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
+.chips a:hover,.chips a:focus-visible{border-color:var(--weg);outline:none}
+</style>
+<header class="band">
+  <h1>Kraftwandler-Werkstatt</h1>
+  <p>Öffnet die Schublade eurer Expertengruppe, probiert das Modell aus und findet eine Formel für die Kraft und den Weg selbst heraus.</p>
+  <div class="legend" aria-label="Farblegende">
+    <span><i class="sw" style="background:var(--kraft)"></i><b class="k">Rote Pfeile</b>&nbsp;= Kräfte</span>
+    <span><i class="sw" style="background:var(--weg)"></i><b class="w">Blau</b>&nbsp;= Wege und Höhen</span>
+  </div>
+  <nav class="chips" aria-label="Expertengruppen">
+    <a href="#hebel">Gruppe A · Hebel</a><a href="#flaschenzug">Gruppe B · Flaschenzug</a><a href="#rampe">Gruppe C · Schiefe Ebene</a><a href="#gang">Gangschaltung</a>
+  </nav>
+</header>
+
+<style>
+details.dr{border:2px solid var(--line);border-radius:18px;margin:0 0 16px;background:var(--bg);scroll-margin-top:12px}
+details.dr[open]{border-color:var(--ink)}
+details.dr>summary{list-style:none;display:grid;grid-template-columns:72px minmax(0,1fr) 28px;gap:16px;align-items:center;padding:14px 20px;cursor:pointer;min-height:80px}
+details.dr>summary::-webkit-details-marker{display:none}
+details.dr>summary:focus-visible{outline:3px solid var(--weg);outline-offset:3px;border-radius:16px}
+summary h2{font-size:clamp(22px,3vw,30px)}
+.chev{width:28px;height:28px;transition:transform .2s}
+details[open] .chev{transform:rotate(180deg)}
+.pic{width:72px;height:54px}
+.pic *{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.body{padding:0 20px 22px}
+.lab{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--card);border-radius:14px;padding:8px}
+.stage svg{display:block;width:100%;height:auto}
+.ctl{display:grid;gap:12px}
+.row label{display:flex;justify-content:space-between;gap:10px;font-size:16px}
+.row output{font-weight:700;white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink)}
+input[type=range]:focus-visible{outline:3px solid var(--weg);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label,.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font:inherit;font-size:16px;color:var(--ink)}
+.seg input{accent-color:var(--ink);width:18px;height:18px}
+.seg label:has(input:checked){border-color:var(--ink);font-weight:700}
+.btn{font-weight:700;justify-content:center}
+.btn:hover,.btn:focus-visible{border-color:var(--weg);outline:none}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.read div{background:var(--card);border-radius:10px;padding:8px 12px;font-size:15px}
+.read b{display:block;font-size:21px;white-space:nowrap}
+.read .rk b{color:var(--kraft)}.read .rw b{color:var(--weg)}
+.read .wide{grid-column:1/-1}
+.lab.wide{grid-template-columns:minmax(0,1fr)}
+.ctl2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:700px){.ctl2{grid-template-columns:minmax(0,1fr)}}
+#h-svg .t,#h-svg .tm,#h-svg .tw{font-size:22px}
+.tasks{margin-top:20px;max-width:82ch}
+.tasks h3{font-size:19px;margin-bottom:8px}
+.tasks ol{margin:0;padding-left:1.3em}
+.tasks li{margin:0 0 .55em}
+.check{margin-top:14px;border:2px dashed var(--line);border-radius:12px;padding:0 14px}
+.check summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.links{margin-top:14px;font-size:16px}
+.links ul{margin:.3em 0 0;padding-left:1.2em}
+.links a{color:var(--weg)}
+.note{font-size:14px;color:var(--mute);margin:.6em 0 0}
+svg text{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+.t{fill:var(--ink);font-size:14px}.tm{fill:var(--mute);font-size:14px}.tk{fill:var(--kraft);font-size:16px;font-weight:700}.tw{fill:var(--weg);font-size:15px;font-weight:700}
+.kr{stroke:var(--kraft)}.krf{fill:var(--kraft)}.wg{stroke:var(--weg)}
+.wood{stroke:var(--wood)}.met{stroke:var(--metal);fill:none}.metf{fill:var(--metal)}
+.boxf{fill:var(--box)}.inkS{stroke:var(--ink);fill:none}.bgf{fill:var(--card)}
+.dash{stroke:var(--mute);stroke-dasharray:5 5;fill:none}
+.tk,.tw,.tm,.t{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+@media(max-width:600px){svg .t,svg .tm,svg .tw{font-size:18px}.pic{display:none}details.dr>summary{grid-template-columns:minmax(0,1fr) 28px}.body{padding:0 12px 18px}}
+</style>
+<main class="band" style="padding-top:0">
+
+<!-- ===================== HEBEL ===================== -->
+<details class="dr" id="hebel">
+<summary>
+  <svg class="pic" viewBox="0 0 72 54" aria-hidden="true"><path d="M6 22 L66 34"/><path d="M36 30 L28 46 H44 Z"/><rect x="8" y="9" width="12" height="11"/></svg>
+  <h2>Gruppe A · Hebel</h2>
+  <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+</summary>
+<div class="body">
+  <div class="lab wide">
+    <div class="stage"><svg id="h-svg" viewBox="0 0 1000 520" role="img" aria-label="Modell eines Hebels"></svg></div>
+    <div class="ctl2">
+      <div class="ctl">
+        <div class="seg" role="radiogroup" aria-label="Hebelart">
+          <label><input type="radio" name="h-mode" value="zwei" checked> zweiseitig</label>
+          <label><input type="radio" name="h-mode" value="ein"> einseitig</label>
+        </div>
+        <div class="row"><label for="h-FL"><span>Lastkraft F<sub>L</sub> in Newton (N)</span> <output id="h-FLo"></output></label><input type="range" id="h-FL" min="50" max="200" step="10" value="100"></div>
+        <div class="row"><label for="h-lL"><span>Länge des Lastarmes l<sub>L</sub></span> <output id="h-lLo"></output></label><input type="range" id="h-lL" min="0.4" max="0.8" step="0.05" value="0.4"></div>
+        <div class="row"><label for="h-lK"><span>Länge des Kraftarms l<sub>K</sub></span> <output id="h-lKo"></output></label><input type="range" id="h-lK" min="0.4" max="1.2" step="0.05" value="0.8"></div>
+        <div class="row"><label for="h-h"><span>Anhebehöhe der Last in m</span> <output id="h-ho"></output></label><input type="range" id="h-h" min="0" max="0.2" step="0.01" value="0.2"></div>
+      </div>
+      <div class="read">
+        <div class="rk">nötige Kraft F<sub>K</sub><b id="h-FK"></b></div>
+        <div class="rk">Lastkraft F<sub>L</sub><b id="h-FLr"></b></div>
+        <div class="rw">Anhebehöhe der Last h<b id="h-hr"></b></div>
+        <div class="rw">Weg der Kraft s<sub>K</sub> (Ende des Kraftarms)<b id="h-sK"></b></div>
+      </div>
+    </div>
+  </div>
+  <div class="tasks">
+    <h3>Forscheraufträge</h3>
+    <ol>
+      <li>Schaut euch das Modell an und beschreibt den Aufbau eines Hebels: Wo liegt die Drehachse? Wo greifen die Lastkraft F<sub>L</sub> und die Kraft F<sub>K</sub> an? Was sind Lastarm und Kraftarm? Schaltet zwischen „zweiseitig“ und „einseitig“ um und beschreibt den Unterschied.</li>
+      <li>Wählt „zweiseitig“. Stellt die Lastkraft auf 100 N, den Lastarm auf 0,4 m und die Anhebehöhe auf 0,2 m. Stellt den Kraftarm nacheinander auf 0,4 m, 0,8 m und 1,2 m. Notiert in einer Tabelle jeweils die nötige Kraft F<sub>K</sub> und den Weg s<sub>K</sub>, um den sich das Ende des Kraftarms bewegt (blaue Markierung s<sub>K</sub> im Bild).</li>
+      <li>Rechnet für jede Zeile F<sub>K</sub> · l<sub>K</sub> und F<sub>L</sub> · l<sub>L</sub> aus. Vergleicht außerdem: Wievielmal so lang wie der Lastarm ist der Kraftarm, und wievielmal so lang wie die Anhebehöhe h ist der Weg s<sub>K</sub>? Formuliert eine Regel für die Kraft und eine für den Weg.</li>
+      <li>Vergleicht eure Regel mit denen aus dem Lehrbuch und notiert die korrekte Formel.</li>
+      <li>Wählt „einseitig“ und überprüft mit einer Einstellung eurer Wahl, ob eure Regeln auch dort gelten.</li>
+      <li>Beantwortet zum Schluss: Wie spart man mit einem Hebel Kraft, und was muss man dafür an Weg zulegen?</li>
+    </ol>
+    <div class="links"><b>Zum Weiterlesen und Ausprobieren</b>
+      <ul>
+        <li><a href="https://www.leifiphysik.de/mechanik/einfache-maschinen/grundwissen/hebel">LEIFIphysik: Hebel</a></li>
+        <li><a href="https://www.lernhelfer.de/schuelerlexikon/physik/artikel/hebel">Lernhelfer-Schülerlexikon: Hebel</a></li>
+        <li><a href="https://phet.colorado.edu/de/simulations/balancing-act">PhET-Simulation: Balanceakt</a></li>
+        <li><a href="https://www.walter-fendt.de/html5/phde/lever_de.htm">Walter Fendt: Hebelgesetz</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</details>
+
+<!-- ===================== FLASCHENZUG ===================== -->
+<details class="dr" id="flaschenzug">
+<summary>
+  <svg class="pic" viewBox="0 0 72 54" aria-hidden="true"><path d="M10 4 H62"/><circle cx="30" cy="13" r="7"/><circle cx="30" cy="35" r="7"/><path d="M23 13 V35 M37 13 V35"/><path d="M50 4 V40"/><rect x="24" y="44" width="12" height="8"/></svg>
+  <h2>Gruppe B · Flaschenzug</h2>
+  <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+</summary>
+<div class="body">
+  <div class="lab">
+    <div class="stage"><svg id="f-svg" viewBox="40 10 520 520" role="img" aria-label="Modell eines Flaschenzugs"></svg></div>
+    <div class="ctl">
+      <div class="seg" role="radiogroup" aria-label="Anzahl tragender Seilstücke">
+        <label><input type="radio" name="f-n" value="1"> nur feste Rolle</label>
+        <label><input type="radio" name="f-n" value="2" checked> 2 Seilstücke</label>
+        <label><input type="radio" name="f-n" value="4"> 4 Seilstücke</label>
+        <label><input type="radio" name="f-n" value="6"> 6 Seilstücke</label>
+      </div>
+      <div class="row"><label for="f-FL"><span>Gewichtskraft der Last F<sub>L</sub> in Newton (N)</span> <output id="f-FLo"></output></label><input type="range" id="f-FL" min="10" max="100" step="5" value="20"></div>
+      <div class="row"><label for="f-h"><span>Last anheben um Höhe h in cm</span> <output id="f-ho"></output></label><input type="range" id="f-h" min="0" max="25" step="1" value="15"></div>
+      <div class="seg"><label><input type="checkbox" id="f-g"> Gewicht der losen Rollen mitrechnen (je 1 N)</label></div>
+      <div class="read">
+        <div class="rk">Zugkraft F<sub>Z</sub><b id="f-FZ"></b></div>
+        <div>tragende Seilstücke n<b id="f-n"></b></div>
+        <div class="rw">Hubhöhe h<b id="f-hr"></b></div>
+        <div class="rw">Zugweg s<sub>Z</sub> (Fähnchen)<b id="f-sZ"></b></div>
+      </div>
+    </div>
+  </div>
+  <div class="tasks">
+    <h3>Forscheraufträge</h3>
+    <ol>
+      <li>Wählt „nur feste Rolle“ und beschreibt, welche Eigenschaft der Kraft durch die Rolle geändert wird (Betrag, Richtung, Angriffspunkt).</li>
+      <li>Wählt „2 Seilstücke“ und beschreibt den Aufbau: Welche Rolle ist fest, welche ist lose? Welche Seilstücke tragen die lose Rolle mit der Last?</li>
+      <li>Stellt die Gewichtskraft der Last auf 20 N und die Höhe auf 15 cm. Wählt nacheinander 2, 4 und 6 tragende Seilstücke und zählt sie im Bild nach. Notiert jeweils die Zugkraft F<sub>Z</sub> und den Zugweg s<sub>Z</sub> (Fähnchen) in einer Tabelle. Notiert eine Regel, die ihr feststellt, für die Kraft und für den Weg.</li>
+      <li>Überprüft eure aufgestellte Regel mit den Lehrbuchtexten.</li>
+      <li>Schaltet das Gewicht der losen Rollen ein. Begründet, warum ihr jetzt mehr Kraft benötigt. Diskutiert, ob hier eine Verletzung der Goldenen Regel der Mechanik auftritt.</li>
+      <li>Beantwortet zum Schluss: Wie spart man mit einem Flaschenzug Kraft, und was muss man dafür an Weg zulegen?</li>
+    </ol>
+    <div class="links"><b>Zum Weiterlesen und Ausprobieren</b>
+      <ul>
+        <li><a href="https://www.leifiphysik.de/mechanik/einfache-maschinen/grundwissen/seil-und-rolle">LEIFIphysik: Seil und Rolle</a></li>
+        <li><a href="https://www.lernhelfer.de/schuelerlexikon/physik/artikel/rollen">Lernhelfer: Rollen</a> und <a href="https://www.lernhelfer.de/schuelerlexikon/physik/artikel/flaschenzuege">Flaschenzüge</a></li>
+        <li><a href="https://www.walter-fendt.de/html5/phde/pulleysystem_de.htm">Walter Fendt: Flaschenzug</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</details>
+
+<!-- ===================== SCHIEFE EBENE ===================== -->
+<details class="dr" id="rampe">
+<summary>
+  <svg class="pic" viewBox="0 0 72 54" aria-hidden="true"><path d="M4 48 H66 V14 Z"/><rect x="26" y="24" width="14" height="10" transform="rotate(-29 33 29)"/></svg>
+  <h2>Gruppe C · Schiefe Ebene</h2>
+  <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+</summary>
+<div class="body">
+  <div class="lab">
+    <div class="stage"><svg id="r-svg" viewBox="0 50 640 380" role="img" aria-label="Modell einer schiefen Ebene"></svg></div>
+    <div class="ctl">
+      <div class="row"><label for="r-h"><span>Höhe h in m</span> <output id="r-ho"></output></label><input type="range" id="r-h" min="0.2" max="1.5" step="0.05" value="1"></div>
+      <div class="row"><label for="r-l"><span>Länge der Rampe l in m</span> <output id="r-lo"></output></label><input type="range" id="r-l" min="1" max="6" step="0.1" value="3"></div>
+      <div class="row"><label for="r-FG"><span>Gewichtskraft der Last F<sub>G</sub> in Newton (N)</span> <output id="r-FGo"></output></label><input type="range" id="r-FG" min="100" max="1000" step="10" value="600"></div>
+      <div class="seg"><label><input type="checkbox" id="r-w"> Gewicht des Wagens mitrechnen (50 N)</label></div>
+      <button class="btn" type="button" id="r-play">Wagen hochziehen: Start</button>
+      <div class="read">
+        <div class="rk">Zugkraft entlang der Rampe F<sub>Z</sub><b id="r-FZ"></b></div>
+        <div class="rk">Gewichtskraft der Last F<sub>G</sub><b id="r-FGr"></b></div>
+        <div class="rw">Weg entlang der Rampe bisher<b id="r-done"></b></div>
+        <div class="rw">erreichte Höhe bisher<b id="r-up"></b></div>
+      </div>
+    </div>
+  </div>
+  <div class="tasks">
+    <h3>Forscheraufträge</h3>
+    <ol>
+      <li>Zieht den Wagen einmal hoch und beschreibt den Aufbau einer schiefen Ebene: Was ist die Höhe h, was die Länge l der Rampe? In welche Richtung zieht man, und welchen Weg legt der Wagen zurück?</li>
+      <li>Stellt die Höhe auf 1 m und die Gewichtskraft auf 600 N. Stellt die Länge der Rampe nacheinander auf 2 m, 3 m und 6 m. Zieht den Wagen jeweils hoch und notiert die Zugkraft F<sub>Z</sub> und den Weg l in einer Tabelle.</li>
+      <li>Vergleicht für jede eingestellte Rampe das Produkt F<sub>Z</sub> · l, also F<sub>1</sub> · l<sub>1</sub>, F<sub>2</sub> · l<sub>2</sub> und F<sub>3</sub> · l<sub>3</sub>, mit dem Produkt F<sub>G</sub> · h. Vergleicht außerdem: Wievielmal so lang wie die Höhe h ist der Weg l, und wievielmal so groß wie F<sub>Z</sub> ist F<sub>G</sub>? Formuliert eine Regel für die Kraft und für den Weg.</li>
+      <li>Vergleicht mit den Formeln aus dem Lehrbuch und notiert die korrekte Formel.</li>
+      <li>Schaltet das Gewicht des Wagens ein. Begründet, warum ihr jetzt mehr Kraft benötigt als vorher. Diskutiert, ob hier eine Verletzung der Goldenen Regel der Mechanik auftritt.</li>
+      <li>Beantwortet zum Schluss: Wie spart man mit einer schiefen Ebene Kraft, und was muss man dafür an Weg zulegen?</li>
+    </ol>
+    <div class="links"><b>Zum Weiterlesen und Ausprobieren</b>
+      <ul>
+        <li><a href="https://www.lernhelfer.de/schuelerlexikon/physik/artikel/geneigte-ebenen">Lernhelfer: Geneigte Ebenen</a></li>
+        <li><a href="https://mat.geogebra.org/material/show/id/AvS5fs3x">GeoGebra: Goldene Regel an der schiefen Ebene</a></li>
+        <li><a href="https://studyflix.de/physik-schueler/goldene-regel-der-mechanik-7189">Studyflix: Goldene Regel der Mechanik</a></li>
+        <li>Für Profis: <a href="https://www.walter-fendt.de/html5/phde/inclinedplane_de.htm">Walter Fendt: Kräfte an der schiefen Ebene</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</details>
+
+<!-- ===================== GANGSCHALTUNG ===================== -->
+<details class="dr" id="gang">
+<summary>
+  <svg class="pic" viewBox="0 0 72 54" aria-hidden="true"><circle cx="20" cy="27" r="8"/><circle cx="52" cy="27" r="14"/><path d="M20 19 L52 13 M20 35 L52 41"/><path d="M52 27 L60 40"/></svg>
+  <h2>Gangschaltung</h2>
+  <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+</summary>
+<div class="body">
+  <div class="lab">
+    <div class="stage"><svg id="g-svg" viewBox="0 0 640 340" role="img" aria-label="Modell eines Fahrradantriebs mit Zahnrädern"></svg></div>
+    <div class="ctl">
+      <div class="row"><label for="g-zv"><span>Zähne vorne (Kettenblatt)</span> <output id="g-zvo"></output></label><input type="range" id="g-zv" min="22" max="52" step="1" value="36"></div>
+      <div class="row"><label for="g-zh"><span>Zähne hinten (Ritzel)</span> <output id="g-zho"></output></label><input type="range" id="g-zh" min="11" max="36" step="1" value="18"></div>
+      <div class="row"><label for="g-FP"><span>Kraft auf das Pedal F<sub>P</sub> in Newton (N)</span> <output id="g-FPo"></output></label><input type="range" id="g-FP" min="100" max="600" step="10" value="300"></div>
+      <div class="row"><label for="g-u"><span>Kurbel drehen</span> <output id="g-uo"></output></label><input type="range" id="g-u" min="0" max="1" step="0.01" value="0.25"></div>
+      <button class="btn" type="button" id="g-play">Kurbel einmal ganz herumdrehen</button>
+      <div class="read">
+        <div>Hinterrad-Umdrehungen bisher<b id="g-rev"></b></div>
+        <div class="rw">Fahrweg bisher<b id="g-dist"></b></div>
+        <div class="rw">Pedalweg pro Kurbelumdrehung<b id="g-sP"></b></div>
+        <div class="rw">Fahrweg pro Kurbelumdrehung<b id="g-sS"></b></div>
+        <div class="rk wide">Kraft auf die Straße F<sub>S</sub><b id="g-FS"></b></div>
+      </div>
+    </div>
+  </div>
+  <p class="note">Modell: Kurbel 17,5 cm lang, Hinterrad 70 cm Durchmesser, Reibung weggelassen.</p>
+  <div class="tasks">
+    <h3>Leitfragen</h3>
+    <ol>
+      <li>Beschreibt den Aufbau: Kurbel mit Pedal, Kettenblatt, Kette, Ritzel, Hinterrad. Dreht die Kurbel einmal ganz herum: Wie oft dreht sich das Hinterrad?</li>
+      <li>Teilt die Zähne vorne durch die Zähne hinten und vergleicht mit den Umdrehungen des Hinterrads. Diese Zahl heißt Übersetzung.</li>
+      <li>Vergleicht für zwei verschiedene Einstellungen Kraft und Weg am Pedal mit Kraft und Weg an der Straße. Formuliert eine Regel.</li>
+      <li>Wie spart man mit der Gangschaltung Kraft am Pedal, und was muss man dafür an Weg zulegen? Welche Zähnezahlen wählt man deshalb am Berg?</li>
+    </ol>
+    <details class="check"><summary>Musterlösung aufklappen</summary>
+      <p>Übersetzung i = Zähne vorne : Zähne hinten. Bei einer Kurbelumdrehung dreht sich das Hinterrad i-mal, der <span class="w">Fahrweg</span> ist i · Radumfang. Für die <span class="k">Kraft</span> gilt F<sub>S</sub> = F<sub>P</sub> · s<sub>P</sub> : s<sub>S</sub>. Am Berg: kleines Kettenblatt und großes Ritzel, also wenig Kraft, aber kurzer Fahrweg pro Kurbelumdrehung. Kurbel mit Kettenblatt und Ritzel mit Hinterrad wirken jeweils wie ein Hebel.</p>
+    </details>
+    <div class="links"><b>Zum Weiterlesen und Ausprobieren</b>
+      <ul>
+        <li><a href="https://www.mathspaz.uni-bonn.de/medien-ordner/aufgaben-sekundarstufe-1/sekundarstufe-1-grundlagen/rad_sek1_gemischtes.pdf">Uni Bonn: Aufgaben zur Kettenschaltung am echten Fahrrad (PDF)</a></li>
+        <li><a href="https://www.leifiphysik.de/mechanik/einfache-maschinen">LEIFIphysik: Einfache Maschinen</a></li>
+        <li>Für Profis: <a href="https://mat.geogebra.org/material/show/id/tgpwsag7">GeoGebra: Fahrradantrieb mit Kräften und Geschwindigkeiten</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</details>
+
+<p class="note">Alle Modelle sind ohne Reibung gerechnet. Alle Kraftpfeile einer Zeichnung haben denselben Maßstab; sehr kleine Kräfte werden mit einer Mindestlänge gezeichnet, damit die Pfeilspitze sichtbar bleibt. Gewichtskraft: 1 kg entspricht etwa 10 N.</p>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=(x,d=1)=>Number(x).toLocaleString('de-DE',{maximumFractionDigits:d});
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Pfeil von (x1,y1) nach (x2,y2) */
+function arr(x1,y1,x2,y2,c='kr',w=4){
+  const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1);
+  if(L<3)return '';
+  const h=Math.min(13,L*.6),bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),px=Math.sin(a)*h*.55,py=-Math.cos(a)*h*.55;
+  return `<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" class="${c}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${x2},${y2} ${bx+px},${by+py} ${bx-px},${by-py}" class="${c}f"/>`;
+}
+/* Kraftpfeil mit Startpunkt, Richtung (ux,uy) und Länge in px; sehr kleine Kräfte bekommen eine Mindestlänge */
+function farr(x,y,ux,uy,len){const L=Math.max(14,len);return {svg:arr(x,y,x+ux*L,y+uy*L),L}}
+/* Kraftpfeil, der bei (x,y) endet */
+function farrTo(x,y,ux,uy,len){const L=Math.max(14,len);return farr(x-ux*L,y-uy*L,ux,uy,len)}
+/* Beschriftung F mit Vektorpfeil und Index */
+function fv(x,y,sub,anchor,sc=1){
+  const dx=anchor==='end'?-24*sc:0;
+  return `<g transform="translate(${x+dx},${y}) scale(${sc})"><text x="0" y="0" class="tk">F<tspan font-size="11" dy="4">${sub}</tspan></text><path d="M0.5 -15.5 H11 M7.5 -18.5 L11.2 -15.5 L7.5 -12.5" class="kr" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+}
+function dimV(x,y1,y2){
+  if(Math.abs(y2-y1)<2)return '';
+  return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" class="wg" stroke-width="3"/><line x1="${x-6}" y1="${y1}" x2="${x+6}" y2="${y1}" class="wg" stroke-width="2"/><line x1="${x-6}" y1="${y2}" x2="${x+6}" y2="${y2}" class="wg" stroke-width="2"/>`;
+}
+const sub=(t,s)=>`${t}<tspan font-size="70%" dy="0.28em">${s}</tspan>`;
+function bind(ids,fn){ids.forEach(i=>$(i).addEventListener('input',fn))}
+
+/* ---------- Hebel ---------- */
+function hebel(){
+  const FL=+$('h-FL').value,lL=+$('h-lL').value,lK=+$('h-lK').value,h=+$('h-h').value;
+  const mode=document.querySelector('input[name=h-mode]:checked').value;
+  $('h-FLo').textContent=FL+' N';$('h-lLo').textContent=f(lL,2)+' m';$('h-lKo').textContent=f(lK,2)+' m';$('h-ho').textContent=f(h,2)+' m';
+  const FK=FL*lL/lK,sK=h*lK/lL,sn=h/lL,c=Math.sqrt(1-sn*sn);
+  $('h-FK').textContent=f(FK)+' N';$('h-FLr').textContent=FL+' N';$('h-hr').textContent=f(h,2)+' m';$('h-sK').textContent=f(sK,2)+' m';
+  const K=400,FPX=0.5,side=30+FL*0.15,SC=1.3;
+  let g='',px,py,Lp,Kp,L0,K0;
+  const tri=(x,y)=>`<polygon points="${x},${y+7} ${x-22},${y+44} ${x+22},${y+44}" class="metf"/><line x1="${x-40}" y1="${y+44}" x2="${x+40}" y2="${y+44}" class="inkS" stroke-width="2.5"/>`+[...Array(8)].map((_,j)=>`<line x1="${x-36+j*10}" y1="${y+44}" x2="${x-44+j*10}" y2="${y+53}" class="inkS" stroke-width="1.2"/>`).join('');
+  if(mode==='zwei'){
+    px=400;py=225;Lp=[px-lL*K*c,py-lL*K*sn];Kp=[px+lK*K*c,py+lK*K*sn];L0=px-lL*K;K0=px+lK*K;
+    if(h>0)g+=`<line x1="${L0-10}" y1="${py}" x2="${K0+10}" y2="${py}" class="dash"/>`;
+    g+=tri(px,py)+`<text x="${px-52}" y="${py+70}" text-anchor="end" class="tm">Drehachse</text>`;
+    g+=`<line x1="${Lp[0]-8*c}" y1="${Lp[1]+8*sn}" x2="${Kp[0]+8*c}" y2="${Kp[1]+8*sn}" class="wood" stroke-width="14" stroke-linecap="round"/>`;
+  }else{
+    px=80;py=300;Lp=[px+lL*K*c,py-lL*K*sn];Kp=[px+lK*K*c,py-lK*K*sn];L0=px+lL*K;K0=px+lK*K;
+    const far=Math.max(lL,lK)*K+10;
+    if(h>0)g+=`<line x1="${px}" y1="${py}" x2="${px+far+10}" y2="${py}" class="dash"/>`;
+    g+=tri(px,py)+`<text x="${px}" y="${py+78}" text-anchor="middle" class="tm">Drehachse</text>`;
+    g+=`<line x1="${px-8}" y1="${py}" x2="${px+far*c}" y2="${py-far*sn}" class="wood" stroke-width="14" stroke-linecap="round"/>`;
+  }
+  g+=`<circle cx="${px}" cy="${py}" r="5" fill="var(--ink)"/>`;
+  /* Last */
+  g+=`<rect x="${Lp[0]-side/2}" y="${Lp[1]-8-side}" width="${side}" height="${side}" rx="4" class="boxf"/>`;
+  const aL=farr(Lp[0],Lp[1]+10,0,1,FL*FPX);g+=aL.svg+fv(Lp[0]+12,Lp[1]+10+aL.L,'L','',SC);
+  /* Kraft */
+  if(mode==='zwei'){const aK=farrTo(Kp[0],Kp[1]-10,0,1,FK*FPX);g+=aK.svg+fv(Kp[0]+12,Kp[1]-10-aK.L/2+10,'K','',SC)}
+  else{const aK=farr(Kp[0],Kp[1]-10,0,-1,FK*FPX);g+=aK.svg+fv(Kp[0]+12,Kp[1]-10-aK.L/2+10,'K','',SC)}
+  /* Wege */
+  if(h>0){
+    const xh=Lp[0]-side/2-16;g+=dimV(xh,py,Lp[1])+`<text x="${xh-10}" y="${(py+Lp[1])/2+7}" text-anchor="end" class="tw">h</text>`;
+    const xs=Kp[0]+60;g+=dimV(xs,py,Kp[1])+`<text x="${xs+10}" y="${(py+Kp[1])/2+7}" class="tw">${sub('s','K')}</text>`;
+  }
+  /* Bemaßung der Arme */
+  const tick=(x,y)=>`<line x1="${x}" y1="${y-8}" x2="${x}" y2="${y+8}" class="inkS" stroke-width="2"/>`;
+  if(mode==='zwei'){
+    const yd=505;
+    g+=`<line x1="${L0}" y1="${yd}" x2="${K0}" y2="${yd}" class="inkS" stroke-width="2"/>`+tick(L0,yd)+tick(px,yd)+tick(K0,yd);
+    g+=`<text x="${px-8}" y="${yd-12}" text-anchor="end" class="t">Lastarm ${sub('l','L')}</text><text x="${px+8}" y="${yd-12}" class="t">Kraftarm ${sub('l','K')}</text>`;
+  }else{
+    g+=`<line x1="${px}" y1="455" x2="${L0}" y2="455" class="inkS" stroke-width="2"/><line x1="${px}" y1="495" x2="${K0}" y2="495" class="inkS" stroke-width="2"/>`+tick(px,455)+tick(L0,455)+tick(px,495)+tick(K0,495);
+    g+=`<text x="${L0+12}" y="462" class="t">Lastarm ${sub('l','L')}</text><text x="${K0+12}" y="502" class="t">Kraftarm ${sub('l','K')}</text>`;
+  }
+  $('h-svg').innerHTML=g;
+}
+bind(['h-FL','h-lL','h-lK','h-h'],hebel);
+document.querySelectorAll('input[name=h-mode]').forEach(e=>e.addEventListener('change',hebel));
+
+/* ---------- Flaschenzug ---------- */
+function flaschenzug(){
+  const n=+document.querySelector('input[name=f-n]:checked').value,FL=+$('f-FL').value,h=+$('f-h').value,G=$('f-g').checked;
+  const loose=n===1?0:n/2,FZ=(FL+(G?loose:0))/n,sZ=n*h;
+  $('f-FLo').textContent=FL+' N';$('f-ho').textContent=h+' cm';
+  $('f-FZ').textContent=f(FZ,2)+' N';$('f-n').textContent=n;$('f-hr').textContent=h+' cm';$('f-sZ').textContent=sZ+' cm';
+  const d=n===1?80:36,r=d/2,k=1.6,cx=250,x=m=>cx-n*d/2+m*d,yU=70,yL=250-h*k,hand0=110,hand=hand0+sZ*k,side=20+FL*0.45;
+  let g=`<line x1="60" y1="30" x2="430" y2="30" class="inkS" stroke-width="6"/>`;
+  const up=[],lo=[];
+  if(n===1)up.push([x(0),x(1)]);else for(let i=0;i<n/2;i++){lo.push([x(2*i),x(2*i+1)]);up.push([x(2*i+1),x(2*i+2)])}
+  up.forEach(([a,b])=>{const m=(a+b)/2;g+=`<line x1="${m}" y1="30" x2="${m}" y2="${yU}" class="met" stroke-width="4"/><circle cx="${m}" cy="${yU}" r="${r-2}" class="metf"/><circle cx="${m}" cy="${yU}" r="3" class="bgf"/>`});
+  let hx,boxTop;
+  if(n===1){hx=x(0);boxTop=yL+20}
+  else{
+    const bar=yL+r+10;hx=(x(0)+x(n-1))/2;
+    g+=`<line x1="${x(0)+r}" y1="${bar}" x2="${x(n-2)+r}" y2="${bar}" class="met" stroke-width="5"/>`;
+    lo.forEach(([a,b])=>{const m=(a+b)/2;g+=`<line x1="${m}" y1="${yL}" x2="${m}" y2="${bar}" class="met" stroke-width="4"/><circle cx="${m}" cy="${yL}" r="${r-2}" class="metf"/><circle cx="${m}" cy="${yL}" r="3" class="bgf"/>`});
+    g+=`<line x1="${hx}" y1="${bar}" x2="${hx}" y2="${bar+12}" class="met" stroke-width="4"/>`;
+    boxTop=bar+12;
+  }
+  let rope='';
+  if(n===1)rope=`M${x(0)},${boxTop} V${yU} A${r},${r} 0 0 1 ${x(1)},${yU} V${hand}`;
+  else{
+    rope=`M${x(0)},30 V${yL}`;
+    for(let m=0;m<n;m++){
+      if(m%2===0)rope+=` A${r},${r} 0 0 0 ${x(m+1)},${yL} V${yU}`;
+      else rope+=` A${r},${r} 0 0 1 ${x(m+1)},${yU} V${m+1===n?hand:yL}`;
+    }
+  }
+  g+=`<path d="${rope}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+  const boxL=hx-side/2;
+  g+=`<rect x="${boxL}" y="${boxTop}" width="${side}" height="${side}" rx="3" class="boxf"/>`;
+  const xe=x(n);
+  g+=`<rect x="${xe-8}" y="${hand}" width="16" height="40" rx="4" class="bgf" stroke="var(--ink)" stroke-width="2"/><line x1="${xe}" y1="${hand+40}" x2="${xe}" y2="${hand+48}" stroke="var(--ink)" stroke-width="3"/>`;
+  g+=`<polygon points="${xe},${hand-14} ${xe+22},${hand-9} ${xe},${hand-4}" fill="var(--flag)" stroke="var(--ink)" stroke-width="1"/>`;
+  if(sZ>0)g+=`<line x1="${xe-30}" y1="${hand0-9}" x2="${xe+40}" y2="${hand0-9}" class="dash"/>`+dimV(xe+34,hand0-9,hand-9)+`<text x="${xe+44}" y="${(hand0+hand)/2-4}" class="tw">${sub('s','Z')}</text>`;
+  if(h>0){const yb0=boxTop+h*k+side,yb=boxTop+side;g+=`<line x1="${boxL-36}" y1="${yb0}" x2="${hx+side/2}" y2="${yb0}" class="dash"/>`+dimV(boxL-26,yb0,yb)+`<text x="${boxL-36}" y="${(yb0+yb)/2+5}" text-anchor="end" class="tw">h</text>`}
+  const aL=farr(hx,boxTop+side,0,1,FL*1.4);g+=aL.svg+fv(hx+9,boxTop+side+aL.L,'L');
+  const aZ=farr(xe,hand+48,0,1,FZ*1.4);g+=aZ.svg+fv(xe+9,hand+48+aZ.L,'Z');
+  g+=`<text x="452" y="75" class="tm">feste Rolle${up.length>1?'n':''}</text>`;
+  if(n>1)g+=`<text x="452" y="${yL+5}" class="tm">lose Rolle${lo.length>1?'n':''}</text>`;
+  $('f-svg').innerHTML=g;
+}
+bind(['f-FL','f-h'],flaschenzug);$('f-g').addEventListener('change',flaschenzug);
+document.querySelectorAll('input[name=f-n]').forEach(e=>e.addEventListener('change',flaschenzug));
+
+/* ---------- Schiefe Ebene ---------- */
+const R={p:0,play:false,raf:0,last:0};
+function rampe(){
+  const lS=$('r-l');
+  const h=+$('r-h').value;lS.min=Math.max(1,Math.round(2*h*10)/10);if(+lS.value<+lS.min)lS.value=lS.min;
+  const l=+lS.value,FG=+$('r-FG').value,W=$('r-w').checked?50:0,p=R.p;
+  const b=Math.sqrt(l*l-h*h),FZ=(FG+W)*h/l,ang=Math.asin(h/l);
+  $('r-ho').textContent=f(h,2)+' m';$('r-lo').textContent=f(l,1)+' m';$('r-FGo').textContent=FG+' N';
+  $('r-FZ').textContent=f(FZ)+' N';$('r-FGr').textContent=FG+' N';$('r-done').textContent=f(p*l,2)+' m';$('r-up').textContent=f(p*h,2)+' m';
+  const K=85,GY=290,A=[60,GY],B=[40+b*K,GY],C=[B[0],GY-h*K];
+  let g=`<line x1="10" y1="${GY}" x2="630" y2="${GY}" stroke="var(--ink)" stroke-width="2"/><polygon points="${A} ${B} ${C}" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/>`;
+  g+=`<rect x="${C[0]}" y="${C[1]}" width="${Math.max(0,625-C[0])}" height="${GY-C[1]}" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>`;
+  const ux=Math.cos(ang),uy=-Math.sin(ang),nx=-Math.sin(ang),ny=-Math.cos(ang);
+  const P=[A[0]+(C[0]-A[0])*p,A[1]+(C[1]-A[1])*p];
+  if(p>0)g+=`<line x1="${A[0]}" y1="${A[1]}" x2="${P[0]}" y2="${P[1]}" class="wg" stroke-width="5"/>`;
+  const bs=12+FG*0.025;
+  g+=`<g transform="translate(${P[0]},${P[1]}) rotate(${-ang*180/Math.PI})"><rect x="-26" y="-24" width="52" height="15" rx="3" fill="var(--wood)"/><rect x="${-bs/2}" y="${-24-bs}" width="${bs}" height="${bs}" rx="2" class="boxf"/><circle cx="-15" cy="-5" r="5" fill="var(--ink)"/><circle cx="15" cy="-5" r="5" fill="var(--ink)"/></g>`;
+  const M=[P[0]+nx*16,P[1]+ny*16],S=[M[0]+ux*30,M[1]+uy*30];
+  const aZ=farr(S[0],S[1],ux,uy,FZ*0.14);g+=aZ.svg;
+  g+=fv(S[0]+ux*(aZ.L+6)+nx*8,S[1]+uy*(aZ.L+6)+ny*8,'Z');
+  const aG=farr(M[0],M[1],0,1,FG*0.14);g+=aG.svg+fv(M[0]+9,M[1]+aG.L,'G');
+  const hx=Math.min(B[0]+18,612);
+  const hr=hx+95<640;g+=dimV(hx,GY,C[1])+`<text x="${hr?hx+10:hx-10}" y="${(GY+C[1])/2+5}" text-anchor="${hr?'start':'end'}" class="tw">h = ${f(h,2)} m</text>`;
+  const mid=[(A[0]+C[0])/2+nx*58,(A[1]+C[1])/2+ny*58];
+  g+=`<text x="${Math.max(10,mid[0]-30)}" y="${Math.max(20,mid[1])}" class="tw">l = ${f(l,1)} m</text>`;
+  $('r-svg').innerHTML=g;
+}
+function rStop(txt){R.play=false;cancelAnimationFrame(R.raf);$('r-play').textContent=txt}
+function rStep(t){
+  if(!R.play)return;
+  const l=+$('r-l').value,dt=Math.min(50,t-R.last);R.last=t;
+  R.p=Math.min(1,R.p+dt*0.0007/l);rampe();
+  if(R.p>=1){rStop('Noch einmal von unten');return}
+  R.raf=requestAnimationFrame(rStep);
+}
+$('r-play').addEventListener('click',()=>{
+  if(R.play){rStop('Weiter');return}
+  if(R.p>=1)R.p=0;
+  if(RM){R.p=1;rampe();rStop('Noch einmal von unten');return}
+  R.play=true;$('r-play').textContent='Pause';R.last=performance.now();R.raf=requestAnimationFrame(rStep);
+});
+bind(['r-h','r-l'],()=>{R.p=0;rStop('Wagen hochziehen: Start');rampe()});
+bind(['r-FG'],rampe);$('r-w').addEventListener('change',rampe);
+
+/* ---------- Gangschaltung ---------- */
+const RK=0.175,RD=0.70,PITCH=8;
+function gear(cx,cy,z,rot){
+  const R=z*PITCH/(2*Math.PI),ro=R+3.4,ri=R-3.4,w=2*Math.PI/z,pts=[];
+  for(let j=0;j<z;j++){const a=rot+j*w;[[a-0.3*w,ri],[a-0.16*w,ro],[a+0.16*w,ro],[a+0.3*w,ri]].forEach(([b,rr])=>pts.push(`${(cx+rr*Math.sin(b)).toFixed(1)},${(cy-rr*Math.cos(b)).toFixed(1)}`))}
+  return {R,svg:`<polygon points="${pts.join(' ')}" class="metf" stroke="var(--ink)" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="${Math.max(4,R*.35)}" fill="var(--card)" stroke="var(--ink)" stroke-width="1"/><circle cx="${cx+(R-7)*Math.sin(rot)}" cy="${cy-(R-7)*Math.cos(rot)}" r="2.6" fill="var(--flag)" stroke="var(--ink)" stroke-width=".8"/>`};
+}
+function gang(){
+  const zv=+$('g-zv').value,zh=+$('g-zh').value,FP=+$('g-FP').value,u=+$('g-u').value;
+  const i=zv/zh,sP=2*Math.PI*RK,sS=i*Math.PI*RD,FS=FP*sP/sS;
+  $('g-zvo').textContent=zv;$('g-zho').textContent=zh;$('g-FPo').textContent=FP+' N';$('g-uo').textContent=Math.round(u*360)+'°';
+  $('g-rev').textContent=f(u*i,2);$('g-dist').textContent=f(u*sS,2)+' m';$('g-sP').textContent=f(sP,2)+' m';$('g-sS').textContent=f(sS,2)+' m';$('g-FS').textContent=f(FS)+' N';
+  const W=[160,150],Rw=118,C=[450,150],phi=u*2*Math.PI,wr=phi*i,gy=W[1]+Rw+6;
+  const Rs=zh*PITCH/(2*Math.PI),Rc=zv*PITCH/(2*Math.PI);
+  let g=`<line x1="10" y1="${gy}" x2="630" y2="${gy}" stroke="var(--ink)" stroke-width="2"/>`;
+  g+=`<circle cx="${W[0]}" cy="${W[1]}" r="${Rw}" fill="none" stroke="var(--ink)" stroke-width="9"/>`;
+  for(let j=0;j<12;j++){const a=wr+j*Math.PI/6;g+=`<line x1="${W[0]+Rs*Math.sin(a)}" y1="${W[1]-Rs*Math.cos(a)}" x2="${W[0]+(Rw-5)*Math.sin(a)}" y2="${W[1]-(Rw-5)*Math.cos(a)}" class="met" stroke-width="1.5"/>`}
+  g+=`<circle cx="${W[0]+(Rw-18)*Math.sin(wr)}" cy="${W[1]-(Rw-18)*Math.cos(wr)}" r="7" fill="var(--flag)" stroke="var(--ink)" stroke-width="1.5"/>`;
+  g+=`<line x1="${W[0]}" y1="${W[1]-Rs}" x2="${C[0]}" y2="${C[1]-Rc}" stroke="var(--ink)" stroke-width="3" stroke-dasharray="4 3"/><line x1="${W[0]}" y1="${W[1]+Rs}" x2="${C[0]}" y2="${C[1]+Rc}" stroke="var(--ink)" stroke-width="3" stroke-dasharray="4 3"/>`;
+  g+=gear(W[0],W[1],zh,wr).svg+gear(C[0],C[1],zv,phi).svg;
+  const L=82,Pd=[C[0]+L*Math.sin(phi),C[1]-L*Math.cos(phi)];
+  g+=`<line x1="${C[0]}" y1="${C[1]}" x2="${Pd[0]}" y2="${Pd[1]}" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/><rect x="${Pd[0]-14}" y="${Pd[1]-5}" width="28" height="10" rx="3" fill="var(--ink)"/>`;
+  const FPX=0.2,tx=Math.cos(phi),ty=Math.sin(phi);
+  const aP=farr(Pd[0]+tx*8,Pd[1]+ty*8,tx,ty,FP*FPX);g+=aP.svg+fv(Pd[0]+tx*(aP.L+14)+4,Pd[1]+ty*(aP.L+14)+6,'P');
+  const aS=farr(W[0],gy-3,-1,0,FS*FPX);g+=aS.svg+fv(W[0]-aS.L-8,gy+4,'S','end');
+  const km=56,dist=u*sS;
+  if(dist>0)g+=`<line x1="20" y1="${gy+16}" x2="${20+Math.min(dist,10.7)*km}" y2="${gy+16}" class="wg" stroke-width="7" stroke-linecap="round"/>`;
+  for(let m=0;m<=10;m++)g+=`<line x1="${20+m*km}" y1="${gy+10}" x2="${20+m*km}" y2="${gy+22}" stroke="var(--mute)" stroke-width="1"/>`;
+  g+=`<text x="${20+10*km}" y="${gy+40}" text-anchor="end" class="tm">10 m</text><text x="20" y="${gy+40}" class="tm">0</text>`;
+  g+=`<text x="${C[0]+L+24}" y="${C[1]+5}" class="tm">Kettenblatt</text><text x="${W[0]+Rs+8}" y="${W[1]+Rs+20}" class="tm">Ritzel</text>`;
+  $('g-svg').innerHTML=g;
+}
+bind(['g-zv','g-zh','g-FP','g-u'],gang);
+let anim=0;
+$('g-play').addEventListener('click',()=>{
+  cancelAnimationFrame(anim);
+  if(RM){$('g-u').value=1;gang();return}
+  const t0=performance.now();
+  const step=t=>{const q=Math.min(1,(t-t0)/3500);$('g-u').value=q;gang();if(q<1)anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step);
+});
+
+hebel();flaschenzug();rampe();gang();
+
+function openHash(){const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView({block:'start'})}}
+addEventListener('hashchange',openHash);openHash();
+}
+</script>
+</body>
+</html>
