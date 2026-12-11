@@ -37,7 +37,7 @@ header p{max-width:68ch;margin:.7em 0 0}
 </style>
 <header class="band">
   <h1>Kraftwandler-Werkstatt</h1>
-  <p>Öffnet die Schublade eurer Expertengruppe, probiert das Modell aus und findet eine Formel für die Kraft und den Weg selbst heraus.</p>
+  <p>Öffnet den Bereich eurer Expertengruppe, probiert das Applet aus und bearbeitet die Forscheraufträge. Füllt damit eure Tabellenspalte aus.</p>
   <div class="legend" aria-label="Farblegende">
     <span><i class="sw" style="background:var(--kraft)"></i><b class="k">Rote Pfeile</b>&nbsp;= Kräfte</span>
     <span><i class="sw" style="background:var(--weg)"></i><b class="w">Blau</b>&nbsp;= Wege und Höhen</span>
@@ -124,6 +124,7 @@ svg text{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
         <div class="row"><label for="h-lL"><span>Länge des Lastarmes l<sub>L</sub></span> <output id="h-lLo"></output></label><input type="range" id="h-lL" min="0.4" max="0.8" step="0.05" value="0.4"></div>
         <div class="row"><label for="h-lK"><span>Länge des Kraftarms l<sub>K</sub></span> <output id="h-lKo"></output></label><input type="range" id="h-lK" min="0.4" max="1.2" step="0.05" value="0.8"></div>
         <div class="row"><label for="h-h"><span>Anhebehöhe der Last in m</span> <output id="h-ho"></output></label><input type="range" id="h-h" min="0" max="0.2" step="0.01" value="0.2"></div>
+        <button class="btn" type="button" id="h-play">Last anheben: Start</button>
       </div>
       <div class="read">
         <div class="rk">nötige Kraft F<sub>K</sub><b id="h-FK"></b></div>
@@ -136,18 +137,18 @@ svg text{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
   <div class="tasks">
     <h3>Forscheraufträge</h3>
     <ol>
-      <li>Schaut euch das Modell an und beschreibt den Aufbau eines Hebels: Wo liegt die Drehachse? Wo greifen die Lastkraft F<sub>L</sub> und die Kraft F<sub>K</sub> an? Was sind Lastarm und Kraftarm? Schaltet zwischen „zweiseitig“ und „einseitig“ um und beschreibt den Unterschied.</li>
+      <li>Übernehmt eine beschriftete Skizze des zweiseitigen Hebels inklusive wirkender Kräfte in die Tabelle. Beschreibt kurz das Funktionsprinzip und nennt, welche Eigenschaften der Kraft (Angriffspunkt, Richtung, Betrag) geändert werden.</li>
       <li>Wählt „zweiseitig“. Stellt die Anhebehöhe auf 0,2 m. Stellt nun dreimal verschiedene Werte für die Lastkraft F<sub>L</sub>, die Länge des Lastarms sowie die Länge des Kraftarms ein und lest jeweils die nötige Kraft F<sub>K</sub> ab. Notiert die drei Einstellungen auf einem Extrablatt.</li>
       <li>Rechnet für jede der drei Einstellungen F<sub>K</sub> · l<sub>K</sub> und F<sub>L</sub> · l<sub>L</sub> aus, rundet auf die erste Nachkommastelle und vergleicht die Ergebnisse. Formuliert eine mathematische Regel.</li>
-      <li>Vergleicht eure Regel mit denen von der Website LEIFI und notiert die korrekte Formel.</li>
+      <li>Vergleicht eure Regel mit denen von der Website LEIFI und notiert die korrekte Formel in der Tabelle.</li>
       <li>Wählt „einseitig“ und überprüft mit einer Einstellung eurer Wahl, ob eure Regeln auch dort gelten.</li>
+      <li>Füllt alle weiteren Zeilen der Tabelle (auch mithilfe der Links) aus.</li>
     </ol>
     <div class="links"><b>Zum Weiterlesen und Ausprobieren</b>
       <ul>
         <li><a href="https://www.leifiphysik.de/mechanik/einfache-maschinen/grundwissen/hebel">LEIFIphysik: Hebel</a></li>
         <li><a href="https://www.lernhelfer.de/schuelerlexikon/physik/artikel/hebel">Lernhelfer-Schülerlexikon: Hebel</a></li>
         <li><a href="https://phet.colorado.edu/de/simulations/balancing-act">PhET-Simulation: Balanceakt</a></li>
-        <li><a href="https://www.walter-fendt.de/html5/phde/lever_de.htm">Walter Fendt: Hebelgesetz</a></li>
       </ul>
     </div>
   </div>
@@ -174,6 +175,7 @@ svg text{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
       <div class="row"><label for="f-FL"><span>Gewichtskraft der Last F<sub>L</sub> in Newton (N)</span> <output id="f-FLo"></output></label><input type="range" id="f-FL" min="10" max="100" step="5" value="20"></div>
       <div class="row"><label for="f-h"><span>Last anheben um Höhe h in cm</span> <output id="f-ho"></output></label><input type="range" id="f-h" min="0" max="25" step="1" value="15"></div>
       <div class="seg"><label><input type="checkbox" id="f-g"> Gewicht der losen Rollen mitrechnen (je 1 N)</label></div>
+      <button class="btn" type="button" id="f-play">Last hochziehen: Start</button>
       <div class="read">
         <div class="rk">Zugkraft F<sub>Z</sub><b id="f-FZ"></b></div>
         <div>tragende Seilstücke n<b id="f-n"></b></div>
@@ -185,17 +187,16 @@ svg text{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
   <div class="tasks">
     <h3>Forscheraufträge</h3>
     <ol>
-      <li>Wählt „nur feste Rolle“ und beschreibt, welche Eigenschaft der Kraft durch die Rolle geändert wird (Betrag, Richtung, Angriffspunkt).</li>
-      <li>Wählt „2 Seilstücke“ und beschreibt den Aufbau: Welche Rolle ist fest, welche ist lose? Welche Seilstücke tragen die lose Rolle mit der Last?</li>
-      <li>Stellt die Gewichtskraft der Last auf 20 N und die Höhe auf 15 cm. Wählt nacheinander 2, 4 und 6 tragende Seilstücke und zählt sie im Bild nach. Notiert jeweils die Zugkraft F<sub>Z</sub> und den Zugweg s<sub>Z</sub> in einer Tabelle. Notiert eine mathematische Regel, in der ihr die Anzahl der Seilstücke (n), die Zugkraft F<sub>Z</sub> und die Gewichtskraft/Lastkraft F<sub>L</sub> miteinander in Verbindung bringt. Notiert dann eine weitere Regel, in der ihr die Anzahl der Seilstücke (n) sowie den Zugweg s<sub>Z</sub> und die Hubhöhe h in Verbindung bringt.</li>
-      <li>Überprüft eure aufgestellte Regel mit den Informationen auf der Website LEIFI-Physik.</li>
-      <li>Schaltet das Gewicht der losen Rollen ein. Begründet, warum ihr jetzt mehr Kraft benötigt. Diskutiert, ob hier eine Verletzung der Goldenen Regel der Mechanik auftritt.</li>
+      <li>Wählt „2 Seilstücke“ und übernehmt eine beschriftete Skizze des Aufbaus inklusive wirkender Kräfte in die Tabelle. Beschreibt kurz das Funktionsprinzip und nennt, welche Eigenschaften der Kraft (Angriffspunkt, Richtung, Betrag) geändert wird.</li>
+      <li>Stellt die Gewichtskraft der Last auf 20 N und die Höhe auf 15 cm. Wählt nacheinander „nur feste Rolle“, 2, 4 und 6 tragende Seilstücke und zählt sie im Bild nach. Notiert jeweils die Zugkraft F<sub>Z</sub> und den Zugweg s<sub>Z</sub> systematisch auf einem Extrablatt. Vergleicht dann: Wievielmal so groß wie die Zugkraft F<sub>Z</sub> ist die Gewichtskraft/Lastkraft F<sub>L</sub> bei gegebener Anzahl n an Seilstücken? Wievielmal so lang wie die Hubhöhe h ist der Zugweg s<sub>Z</sub> bei gegebener Anzahl n an Seilstücken? Formuliert jeweils eine mathematische Formel.</li>
+      <li>Überprüft eure 2 aufgestellten Formeln mit den Informationen auf der Website LEIFI-Physik. Notiert beide in eurer Tabelle.</li>
+      <li>Schaltet das Gewicht der losen Rollen ein. Begründet, warum ihr jetzt mehr Kraft benötigt. Diskutiert, ob hier eine Verletzung der Goldenen Regel der Mechanik auftritt. Tragt eure Ergebnisse in die Spalte "Ideal und Wirklichkeit" ein.</li>
+      <li>Füllt alle weiteren Zeilen der Tabelle (auch mithilfe der Links) aus.</li>
     </ol>
     <div class="links"><b>Zum Weiterlesen und Ausprobieren</b>
       <ul>
         <li><a href="https://www.leifiphysik.de/mechanik/einfache-maschinen/grundwissen/flaschenzug">LEIFIphysik: Seil und Rolle</a></li>
         <li><a href="https://www.lernhelfer.de/schuelerlexikon/physik/artikel/rollen">Lernhelfer: Rollen</a> und <a href="https://www.lernhelfer.de/schuelerlexikon/physik/artikel/flaschenzuege">Flaschenzüge</a></li>
-        <li><a href="https://www.walter-fendt.de/html5/phde/pulleysystem_de.htm">Walter Fendt: Flaschenzug</a></li>
       </ul>
     </div>
   </div>
@@ -229,10 +230,11 @@ svg text{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
   <div class="tasks">
     <h3>Forscheraufträge</h3>
     <ol>
-      <li>Zieht den Wagen einmal hoch und beschreibt den Aufbau einer schiefen Ebene: Was ist die Höhe h, was die Länge l der Rampe? In welche Richtung zieht man, und welchen Weg legt der Wagen zurück?</li>
-      <li>Stellt dreimal verschiedene Werte für die Höhe, die Gewichtskraft und die Länge der Rampe ein und notiert euch die nötige Zugkraft F<sub>Z</sub> in einer Tabelle.</li>
-      <li>Vergleicht für jede eingestellte Rampe das Produkt F<sub>Z</sub> · l mit dem Produkt F<sub>G</sub> · h. Vergleicht außerdem: Wievielmal so lang wie die Höhe h ist der Weg l, und wievielmal so groß wie F<sub>Z</sub> ist F<sub>G</sub>? Formuliert eine Regel für die Kraft und für den Weg.</li>
-      <li>Schaltet das Gewicht des Wagens ein. Begründet, warum ihr jetzt mehr Kraft benötigt als vorher. Diskutiert, ob hier eine Verletzung der Goldenen Regel der Mechanik auftritt.</li>
+      <li>Übernehmt eine beschriftete Skizze der schiefen Ebene inklusive wirkender Kräfte in die Tabelle. Beschreibt kurz das Funktionsprinzip und nennt, welche Eigenschaften der Kraft (Angriffspunkt, Richtung, Betrag) geändert werden.</li>
+      <li>Stellt dreimal verschiedene Werte für die Höhe, die Gewichtskraft und die Länge der Rampe ein und notiert euch die nötige Zugkraft F<sub>Z</sub> systematisch auf einem Extrablatt.</li>
+      <li>Vergleicht für jede eingestellte Rampe das Produkt F<sub>Z</sub> · l mit dem Produkt F<sub>G</sub> · h. Vergleicht außerdem: Wievielmal so lang wie die Höhe h ist der Weg l, und wievielmal so groß wie F<sub>Z</sub> ist F<sub>G</sub>? Formuliert eine mathematische Formel für die Kraft und für den Weg.</li>
+      <li>Schaltet das Gewicht des Wagens ein. Begründet, warum ihr jetzt mehr Kraft benötigt als vorher. Diskutiert, ob hier eine Verletzung der Goldenen Regel der Mechanik auftritt Tragt eure Ergebnisse in die Spalte "Ideal und Wirklichkeit" ein.</li>
+      <li>Füllt alle weiteren Zeilen der Tabelle (auch mithilfe der Links) aus.</li>
     </ol>
     <div class="links"><b>Zum Weiterlesen und Ausprobieren</b>
       <ul>
@@ -260,14 +262,15 @@ svg text{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
       <div class="row"><label for="g-zv"><span>Zähne vorne (Kettenblatt)</span> <output id="g-zvo"></output></label><input type="range" id="g-zv" min="22" max="52" step="1" value="36"></div>
       <div class="row"><label for="g-zh"><span>Zähne hinten (Ritzel)</span> <output id="g-zho"></output></label><input type="range" id="g-zh" min="11" max="36" step="1" value="18"></div>
       <div class="row"><label for="g-FP"><span>Kraft auf das Pedal F<sub>P</sub> in Newton (N)</span> <output id="g-FPo"></output></label><input type="range" id="g-FP" min="100" max="600" step="10" value="300"></div>
-      <div class="row"><label for="g-u"><span>Kurbel drehen</span> <output id="g-uo"></output></label><input type="range" id="g-u" min="0" max="1" step="0.01" value="0.25"></div>
-      <button class="btn" type="button" id="g-play">Kurbel einmal ganz herumdrehen</button>
+      <div class="row"><label for="g-u"><span>Kurbel drehen</span> <output id="g-uo"></output></label><input type="range" id="g-u" min="0" max="1" step="0.01" value="0"></div>
+      <button class="btn" type="button" id="g-play">Kurbel einmal ganz herumdrehen: Start</button>
       <div class="read">
-        <div>Hinterrad-Umdrehungen bisher<b id="g-rev"></b></div>
+        <div class="rw">Pedalweg bisher<b id="g-pdone"></b></div>
         <div class="rw">Fahrweg bisher<b id="g-dist"></b></div>
         <div class="rw">Pedalweg pro Kurbelumdrehung<b id="g-sP"></b></div>
         <div class="rw">Fahrweg pro Kurbelumdrehung<b id="g-sS"></b></div>
-        <div class="rk wide">Kraft auf die Straße F<sub>S</sub><b id="g-FS"></b></div>
+        <div>Hinterrad-Umdrehungen bisher<b id="g-rev"></b></div>
+        <div class="rk">Kraft auf die Straße F<sub>S</sub><b id="g-FS"></b></div>
       </div>
     </div>
   </div>
@@ -325,36 +328,60 @@ function dimV(x,y1,y2){
 }
 const sub=(t,s)=>`${t}<tspan font-size="70%" dy="0.28em">${s}</tspan>`;
 function bind(ids,fn){ids.forEach(i=>$(i).addEventListener('input',fn))}
+/* Play-Knopf: Fortschritt p läuft in ms Millisekunden von 0 bis 1, Kraft bleibt dabei konstant */
+function player(btn,start,draw,ms,end='Noch einmal von unten'){
+  const P={p:0,play:false,raf:0,last:0};
+  const stop=txt=>{P.play=false;cancelAnimationFrame(P.raf);$(btn).textContent=txt};
+  const step=t=>{
+    if(!P.play)return;
+    const dt=Math.min(50,t-P.last);P.last=t;
+    P.p=Math.min(1,P.p+dt/ms);draw();
+    if(P.p>=1){stop(end);return}
+    P.raf=requestAnimationFrame(step);
+  };
+  $(btn).addEventListener('click',()=>{
+    if(P.play){stop('Weiter');return}
+    if(P.p>=1)P.p=0;
+    if(RM){P.p=1;draw();stop(end);return}
+    P.play=true;$(btn).textContent='Pause';P.last=performance.now();P.raf=requestAnimationFrame(step);
+  });
+  P.reset=()=>{P.p=0;stop(start);draw()};
+  return P;
+}
 
 /* ---------- Hebel ---------- */
 function hebel(){
-  const FL=+$('h-FL').value,lL=+$('h-lL').value,lK=+$('h-lK').value,h=+$('h-h').value;
+  const FL=+$('h-FL').value,lL=+$('h-lL').value,lK=+$('h-lK').value,hz=+$('h-h').value,h=HP.p*hz;
   const mode=document.querySelector('input[name=h-mode]:checked').value;
-  $('h-FLo').textContent=FL+' N';$('h-lLo').textContent=f(lL,2)+' m';$('h-lKo').textContent=f(lK,2)+' m';$('h-ho').textContent=f(h,2)+' m';
+  $('h-FLo').textContent=FL+' N';$('h-lLo').textContent=f(lL,2)+' m';$('h-lKo').textContent=f(lK,2)+' m';$('h-ho').textContent=f(hz,2)+' m';
   const FK=FL*lL/lK,sK=h*lK/lL,sn=h/lL,c=Math.sqrt(1-sn*sn);
   $('h-FK').textContent=f(FK)+' N';$('h-FLr').textContent=FL+' N';$('h-hr').textContent=f(h,2)+' m';$('h-sK').textContent=f(sK,2)+' m';
   const K=400,FPX=0.5,side=30+FL*0.15,SC=1.3;
   let g='',px,py,Lp,Kp,L0,K0;
-  const tri=(x,y)=>`<polygon points="${x},${y+7} ${x-22},${y+44} ${x+22},${y+44}" class="metf"/><line x1="${x-40}" y1="${y+44}" x2="${x+40}" y2="${y+44}" class="inkS" stroke-width="2.5"/>`+[...Array(8)].map((_,j)=>`<line x1="${x-36+j*10}" y1="${y+44}" x2="${x-44+j*10}" y2="${y+53}" class="inkS" stroke-width="1.2"/>`).join('');
+  const tri=(x,y)=>`<polygon points="${x},${y+2} ${x-22},${y+44} ${x+22},${y+44}" class="metf"/><line x1="${x-40}" y1="${y+44}" x2="${x+40}" y2="${y+44}" class="inkS" stroke-width="2.5"/>`+[...Array(8)].map((_,j)=>`<line x1="${x-36+j*10}" y1="${y+44}" x2="${x-44+j*10}" y2="${y+53}" class="inkS" stroke-width="1.2"/>`).join('');
   if(mode==='zwei'){
     px=400;py=225;Lp=[px-lL*K*c,py-lL*K*sn];Kp=[px+lK*K*c,py+lK*K*sn];L0=px-lL*K;K0=px+lK*K;
     if(h>0)g+=`<line x1="${L0-10}" y1="${py}" x2="${K0+10}" y2="${py}" class="dash"/>`;
-    g+=tri(px,py)+`<text x="${px-52}" y="${py+70}" text-anchor="end" class="tm">Drehachse</text>`;
-    g+=`<line x1="${Lp[0]-8*c}" y1="${Lp[1]+8*sn}" x2="${Kp[0]+8*c}" y2="${Kp[1]+8*sn}" class="wood" stroke-width="14" stroke-linecap="round"/>`;
+    g+=tri(px,py)+`<text x="${px}" y="${py+76}" text-anchor="middle" class="tm">Drehachse</text>`;
+    g+=`<line x1="${Lp[0]-8*c}" y1="${Lp[1]-8*sn}" x2="${Kp[0]+8*c}" y2="${Kp[1]+8*sn}" class="wood" stroke-width="14" stroke-linecap="round"/>`;
   }else{
     px=80;py=300;Lp=[px+lL*K*c,py-lL*K*sn];Kp=[px+lK*K*c,py-lK*K*sn];L0=px+lL*K;K0=px+lK*K;
     const far=Math.max(lL,lK)*K+10;
     if(h>0)g+=`<line x1="${px}" y1="${py}" x2="${px+far+10}" y2="${py}" class="dash"/>`;
-    g+=tri(px,py)+`<text x="${px}" y="${py+78}" text-anchor="middle" class="tm">Drehachse</text>`;
+    g+=tri(px,py)+`<text x="${px}" y="${py+76}" text-anchor="middle" class="tm">Drehachse</text>`;
     g+=`<line x1="${px-8}" y1="${py}" x2="${px+far*c}" y2="${py-far*sn}" class="wood" stroke-width="14" stroke-linecap="round"/>`;
   }
   g+=`<circle cx="${px}" cy="${py}" r="5" fill="var(--ink)"/>`;
-  /* Last */
-  g+=`<rect x="${Lp[0]-side/2}" y="${Lp[1]-8-side}" width="${side}" height="${side}" rx="4" class="boxf"/>`;
+  /* Lage des Hebels: Richtung zum Kraftarm (dx,dy) und Normale nach unten (nx,ny) */
+  const dx=c,dy=mode==='zwei'?sn:-sn,nx=-dy,ny=dx,deg=Math.atan2(dy,dx)*180/Math.PI;
+  /* Last liegt auf dem Hebel und kippt mit */
+  g+=`<g transform="rotate(${deg} ${Lp[0]} ${Lp[1]})"><rect x="${Lp[0]-side/2}" y="${Lp[1]-7-side}" width="${side}" height="${side}" rx="4" class="boxf"/></g>`;
+  /* Die Kraft F_K steht immer senkrecht auf dem Hebel */
+  const lab=(a,x0,y0,s)=>fv(x0+nx*a.L/2+dx*16-6,y0+ny*a.L/2+dy*16+8,s,'',SC);
+  /* Gewichtskraft der Last zeigt immer senkrecht nach unten */
   const aL=farr(Lp[0],Lp[1]+10,0,1,FL*FPX);g+=aL.svg+fv(Lp[0]+12,Lp[1]+10+aL.L,'L','',SC);
-  /* Kraft */
-  if(mode==='zwei'){const aK=farrTo(Kp[0],Kp[1]-10,0,1,FK*FPX);g+=aK.svg+fv(Kp[0]+12,Kp[1]-10-aK.L/2+10,'K','',SC)}
-  else{const aK=farr(Kp[0],Kp[1]-10,0,-1,FK*FPX);g+=aK.svg+fv(Kp[0]+12,Kp[1]-10-aK.L/2+10,'K','',SC)}
+  if(mode==='zwei'){const aK=farrTo(Kp[0]-nx*10,Kp[1]-ny*10,nx,ny,FK*FPX),x0=Kp[0]-nx*(10+aK.L),y0=Kp[1]-ny*(10+aK.L);g+=aK.svg+lab(aK,x0,y0,'K')}
+  else{const aK=farr(Kp[0]-nx*10,Kp[1]-ny*10,-nx,-ny,FK*FPX),x0=Kp[0]-nx*(10+aK.L),y0=Kp[1]-ny*(10+aK.L);g+=aK.svg+lab(aK,x0,y0,'K')}
   /* Wege */
   if(h>0){
     const xh=Lp[0]-side/2-16;g+=dimV(xh,py,Lp[1])+`<text x="${xh-10}" y="${(py+Lp[1])/2+7}" text-anchor="end" class="tw">h</text>`;
@@ -372,15 +399,16 @@ function hebel(){
   }
   $('h-svg').innerHTML=g;
 }
-bind(['h-FL','h-lL','h-lK','h-h'],hebel);
-document.querySelectorAll('input[name=h-mode]').forEach(e=>e.addEventListener('change',hebel));
+const HP=player('h-play','Last anheben: Start',hebel,3000);
+bind(['h-FL'],hebel);bind(['h-lL','h-lK','h-h'],HP.reset);
+document.querySelectorAll('input[name=h-mode]').forEach(e=>e.addEventListener('change',HP.reset));
 
 /* ---------- Flaschenzug ---------- */
 function flaschenzug(){
-  const n=+document.querySelector('input[name=f-n]:checked').value,FL=+$('f-FL').value,h=+$('f-h').value,G=$('f-g').checked;
+  const n=+document.querySelector('input[name=f-n]:checked').value,FL=+$('f-FL').value,hz=+$('f-h').value,h=FP_.p*hz,G=$('f-g').checked;
   const loose=n===1?0:n/2,FZ=(FL+(G?loose:0))/n,sZ=n*h;
-  $('f-FLo').textContent=FL+' N';$('f-ho').textContent=h+' cm';
-  $('f-FZ').textContent=f(FZ,2)+' N';$('f-n').textContent=n;$('f-hr').textContent=h+' cm';$('f-sZ').textContent=sZ+' cm';
+  $('f-FLo').textContent=FL+' N';$('f-ho').textContent=hz+' cm';
+  $('f-FZ').textContent=f(FZ,2)+' N';$('f-n').textContent=n;$('f-hr').textContent=f(h)+' cm';$('f-sZ').textContent=f(sZ)+' cm';
   const d=n===1?80:36,r=d/2,k=1.6,cx=250,x=m=>cx-n*d/2+m*d,yU=70,yL=250-h*k,hand0=110,hand=hand0+sZ*k,side=20+FL*0.45;
   let g=`<line x1="60" y1="30" x2="430" y2="30" class="inkS" stroke-width="6"/>`;
   const up=[],lo=[];
@@ -418,8 +446,9 @@ function flaschenzug(){
   if(n>1)g+=`<text x="452" y="${yL+5}" class="tm">lose Rolle${lo.length>1?'n':''}</text>`;
   $('f-svg').innerHTML=g;
 }
-bind(['f-FL','f-h'],flaschenzug);$('f-g').addEventListener('change',flaschenzug);
-document.querySelectorAll('input[name=f-n]').forEach(e=>e.addEventListener('change',flaschenzug));
+const FP_=player('f-play','Last hochziehen: Start',flaschenzug,3500);
+bind(['f-FL'],flaschenzug);bind(['f-h'],FP_.reset);$('f-g').addEventListener('change',flaschenzug);
+document.querySelectorAll('input[name=f-n]').forEach(e=>e.addEventListener('change',FP_.reset));
 
 /* ---------- Schiefe Ebene ---------- */
 const R={p:0,play:false,raf:0,last:0};
@@ -476,7 +505,7 @@ function gang(){
   const zv=+$('g-zv').value,zh=+$('g-zh').value,FP=+$('g-FP').value,u=+$('g-u').value;
   const i=zv/zh,sP=2*Math.PI*RK,sS=i*Math.PI*RD,FS=FP*sP/sS;
   $('g-zvo').textContent=zv;$('g-zho').textContent=zh;$('g-FPo').textContent=FP+' N';$('g-uo').textContent=Math.round(u*360)+'°';
-  $('g-rev').textContent=f(u*i,2);$('g-dist').textContent=f(u*sS,2)+' m';$('g-sP').textContent=f(sP,2)+' m';$('g-sS').textContent=f(sS,2)+' m';$('g-FS').textContent=f(FS)+' N';
+  $('g-rev').textContent=f(u*i,2);$('g-pdone').textContent=f(u*sP,2)+' m';$('g-dist').textContent=f(u*sS,2)+' m';$('g-sP').textContent=f(sP,2)+' m';$('g-sS').textContent=f(sS,2)+' m';$('g-FS').textContent=f(FS)+' N';
   const W=[160,150],Rw=118,C=[450,150],phi=u*2*Math.PI,wr=phi*i,gy=W[1]+Rw+6;
   const Rs=zh*PITCH/(2*Math.PI),Rc=zv*PITCH/(2*Math.PI);
   let g=`<line x1="10" y1="${gy}" x2="630" y2="${gy}" stroke="var(--ink)" stroke-width="2"/>`;
@@ -486,6 +515,7 @@ function gang(){
   g+=`<line x1="${W[0]}" y1="${W[1]-Rs}" x2="${C[0]}" y2="${C[1]-Rc}" stroke="var(--ink)" stroke-width="3" stroke-dasharray="4 3"/><line x1="${W[0]}" y1="${W[1]+Rs}" x2="${C[0]}" y2="${C[1]+Rc}" stroke="var(--ink)" stroke-width="3" stroke-dasharray="4 3"/>`;
   g+=gear(W[0],W[1],zh,wr).svg+gear(C[0],C[1],zv,phi).svg;
   const L=82,Pd=[C[0]+L*Math.sin(phi),C[1]-L*Math.cos(phi)];
+  if(u>0){const lg=u>0.5?1:0;g+=u>=0.999?`<circle cx="${C[0]}" cy="${C[1]}" r="${L}" fill="none" class="wg" stroke-width="5"/>`:`<path d="M${C[0]},${C[1]-L} A${L},${L} 0 ${lg} 1 ${Pd[0]},${Pd[1]}" fill="none" class="wg" stroke-width="5" stroke-linecap="round"/>`}
   g+=`<line x1="${C[0]}" y1="${C[1]}" x2="${Pd[0]}" y2="${Pd[1]}" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/><rect x="${Pd[0]-14}" y="${Pd[1]-5}" width="28" height="10" rx="3" fill="var(--ink)"/>`;
   const FPX=0.2,tx=Math.cos(phi),ty=Math.sin(phi);
   const aP=farr(Pd[0]+tx*8,Pd[1]+ty*8,tx,ty,FP*FPX);g+=aP.svg+fv(Pd[0]+tx*(aP.L+14)+4,Pd[1]+ty*(aP.L+14)+6,'P');
@@ -497,15 +527,9 @@ function gang(){
   g+=`<text x="${C[0]+L+24}" y="${C[1]+5}" class="tm">Kettenblatt</text><text x="${W[0]+Rs+8}" y="${W[1]+Rs+20}" class="tm">Ritzel</text>`;
   $('g-svg').innerHTML=g;
 }
-bind(['g-zv','g-zh','g-FP','g-u'],gang);
-let anim=0;
-$('g-play').addEventListener('click',()=>{
-  cancelAnimationFrame(anim);
-  if(RM){$('g-u').value=1;gang();return}
-  const t0=performance.now();
-  const step=t=>{const q=Math.min(1,(t-t0)/3500);$('g-u').value=q;gang();if(q<1)anim=requestAnimationFrame(step)};
-  anim=requestAnimationFrame(step);
-});
+const GP=player('g-play','Kurbel einmal ganz herumdrehen: Start',()=>{$('g-u').value=GP.p;gang()},3500,'Noch einmal von vorn');
+bind(['g-zv','g-zh','g-FP'],gang);
+$('g-u').addEventListener('input',()=>{const v=+$('g-u').value;GP.reset();GP.p=v;$('g-u').value=v;gang()});
 
 hebel();flaschenzug();rampe();gang();
 
